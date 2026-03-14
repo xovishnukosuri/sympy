@@ -11,6 +11,11 @@ from sympy.testing.pytest import raises
 from sympy.abc import x, y
 
 def test_convolution():
+    # empty sequences
+    assert convolution([], []) == []
+    assert convolution([], [1, 2, 3]) == []
+    assert convolution([1, 2, 3], []) == []
+
     # fft
     a = [1, Rational(5, 3), sqrt(3), Rational(7, 5)]
     b = [9, 5, 5, 4, 3, 2]
@@ -160,6 +165,8 @@ def test_cyclic_convolution():
 
 def test_convolution_fft():
     assert all(convolution_fft([], x, dps=y) == [] for x in ([], [1]) for y in (None, 3))
+    assert convolution_fft([], [1, 2, 3]) == []
+    assert convolution_fft([1, 2, 3], []) == []
     assert convolution_fft([1, 2, 3], [4, 5, 6]) == [4, 13, 28, 27, 18]
     assert convolution_fft([1], [5, 6, 7]) == [5, 6, 7]
     assert convolution_fft([1, 3], [5, 6, 7]) == [5, 21, 25, 21]
@@ -197,6 +204,8 @@ def test_convolution_ntt():
     # s = 2*3*5*7 # composite modulus
 
     assert all(convolution_ntt([], x, prime=y) == [] for x in ([], [1]) for y in (p, q, r))
+    assert convolution_ntt([], [1, 2, 3], prime=q) == []
+    assert convolution_ntt([1, 2, 3], [], prime=q) == []
     assert convolution_ntt([2], [3], r) == [6]
     assert convolution_ntt([2, 3], [4], r) == [8, 12]
 
@@ -379,6 +388,11 @@ def test_intersecting_product():
 
 
 def test_convolution_int():
+    assert convolution_int([], []) == []
+    assert convolution_int([], [1]) == []
+    assert convolution_int([1], []) == []
+    assert convolution_int([], [1, 2, 3]) == []
+    assert convolution_int([1, 2, 3], []) == []
     assert convolution_int([1], [1]) == [1]
     assert convolution_int([1, 1], [0]) == [0]
     assert convolution_int([1, 2, 3], [4, 5, 6]) == [4, 13, 28, 27, 18]
